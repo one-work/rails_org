@@ -1,7 +1,6 @@
 module Org
   class Partner::OrgansController < Panel::OrgansController
     include Org::Controller::Admin
-    before_action :require_org_member
 
     def index
       q_params = {
