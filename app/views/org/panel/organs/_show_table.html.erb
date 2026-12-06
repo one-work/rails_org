@@ -43,6 +43,10 @@
 <div>
   <dt></dt>
   <dd>
-    <%= image_tag @scene.qrcode_data_url, class: 'image' if @scene %>
+    <% if @scene&.qrcode_data_url.present? %>
+      <%= image_tag @scene.qrcode_data_url, class: 'image' %>
+    <% else %>
+      <span class="text-grey">二维码暂不可用</span>
+    <% end %>
   </dd>
 </div>
